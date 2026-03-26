@@ -1,0 +1,9 @@
+# stage2.yaml
+# ResNeXtify (depthwise conv + width)
+
+stage: 2
+model_name: stage2_depthwise
+resume: ./results/stage2/best_ckpt.pth
+epochs: 60
+pretrained: false
+wandb_run_name: stage2

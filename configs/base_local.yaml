@@ -1,0 +1,41 @@
+# base_local.yaml
+# 로컬 
+
+# Environment
+env: base_local
+device: mps
+use_amp: false
+use_wandb: true
+
+# Data
+dataset: imagenet100
+data_root: ./data
+num_classes: 100
+img_size: 224
+num_workers: 2
+
+# Training
+batch_size: 16
+epochs: 60
+seed: 42
+
+# Optimizer
+optimizer: AdamW
+lr: 0.0004
+weight_decay: 0.05
+
+# Scheduler
+lr_scheduler: cosine
+warmup_epochs: 5
+
+# Regularization
+label_smoothing: 0.1
+ema_decay: 0.0
+#ema_decay: 0.9999
+
+# Checkpoints
+save_dir: ./results
+resume: null
+
+# Logging
+log_interval: 500

@@ -1,0 +1,9 @@
+# stage1.yaml
+# macro design (stage ratio + patchify stem)
+
+stage: 1
+model_name: stage1_macro
+resume: ./results/stage1/best_ckpt.pth
+epochs: 60
+pretrained: false
+wandb_run_name: stage1

@@ -1,0 +1,9 @@
+# stage3.yaml
+# inverted bottleneck + large kernel 7×7 + GELU
+
+stage: 3
+model_name: stage3_inverted
+resume: ./results/stage3/best_ckpt.pth
+epochs: 60
+pretrained: false
+wandb_run_name: stage3

@@ -1,0 +1,9 @@
+# stage4.yaml
+# fewer activations + fewer norms + BN→LN 
+
+stage: 4
+model_name: stage4_micro
+resume: ./results/stage4/best_ckpt.pth
+epochs: 60
+pretrained: false
+wandb_run_name: stage4

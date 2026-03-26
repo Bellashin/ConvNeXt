@@ -1,0 +1,9 @@
+# stage5.yaml
+# separate downsampling (ConvNeXt final)
+
+stage: 5
+model_name: stage5_convnext
+resume: ./results/stage5/best_ckpt.pth
+epochs: 60
+pretrained: false
+wandb_run_name: stage5

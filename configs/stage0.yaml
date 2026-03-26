@@ -1,0 +1,9 @@
+# stage0.yaml
+# Resent50 baseline
+
+stage: 0
+model_name: resnet50
+pretrained: true
+resume: null
+epochs: 20
+wandb_run_name: stage0
