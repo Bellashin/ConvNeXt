@@ -17,17 +17,16 @@ class Bottleneck(nn.Module):
         self.Bn3 = nn.BatchNorm2d(out_channels)
         self.relu = nn.ReLU(inplace=True)
 
-        self.shorcut = nn.Sequential(
+        self.shortcut = nn.Sequential(
             nn.Conv2d(in_channels, out_channels, kernel_size=1, stride=stride, bias=True),
             nn.BatchNorm2d(out_channels)
         ) if in_channels != out_channels or stride != 1 else nn.Identity()
-        # nn.Identity()?
 
     def forward(self,x):
         out = self.relu(self.Bn1(self.Conv1(x)))
         out = self.relu(self.Bn2(self.Conv2(out)))
-        out = self.relu(self.Bn3(self.Conv3(out)))
-        return self.relu(out+self.shorcut(x))
+        out = self.Bn3(self.Conv3(out))
+        return self.relu(out+self.shortcut(x))
         
 class Stage1Macro(nn.Module):
     widths = [256, 512, 1024, 2048]
@@ -87,3 +86,12 @@ class Stage1Macro(nn.Module):
         return x
         
         
+'''
+Shortcut 진행할 때,
+in_channels != out_channels (채널 수가 다를 때)
+stride != 1 (spatial size가 다를 때)
+> 1x1 Conv로 차원을 맞춰서 진행
+
+차원 맞출 필요가 없는 경우
+> nn.Identity()로 그대로 진행
+'''

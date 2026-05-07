@@ -2,6 +2,7 @@ import torch
 from torchvision.transforms import v2
 from torch.utils.data import DataLoader, ConcatDataset
 from torchvision import transforms, datasets
+import random
 
 def train_transforms(config):
     img_size = config['img_size']
@@ -29,7 +30,10 @@ class CollateFn:
         self.mixup = v2.MixUp(num_classes=num_classes)
         self.cutmix_or_mixup = v2.RandomChoice([self.cutmix, self.mixup])
     def __call__(self, batch):
-        return self.cutmix_or_mixup(*torch.utils.data.default_collate(batch))
+        collated = torch.utils.data.default_collate(batch)
+        if random.random() < 0.5:
+            return self.cutmix_or_mixup(*collated)
+        return collated
 
 
 def build_collate_fn(config):

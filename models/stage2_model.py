@@ -14,7 +14,7 @@ class DepthwiseBottleneck(nn.Module):
         self.Bn1 = nn.BatchNorm2d(mid_channels)
 
         #depthwise conv
-        self.Conv2 = nn.Conv2d(mid_channels, mid_channels, kernel_size=3, stride=stride, padding=1, group=mid_channels, bias=False)
+        self.Conv2 = nn.Conv2d(mid_channels, mid_channels, kernel_size=3, stride=stride, padding=1, groups=mid_channels, bias=False)
         self.Bn2 = nn.BatchNorm2d(mid_channels)
 
         self.Conv3 = nn.Conv2d(mid_channels, out_channels, kernel_size=1, bias=False)
@@ -30,8 +30,8 @@ class DepthwiseBottleneck(nn.Module):
     def forward(self, x):
         out = self.relu(self.Bn1(self.Conv1(x)))
         out = self.relu(self.Bn2(self.Conv2(out)))
-        out = self.relu(self.Bn2(self.Conv3(out)))
-        return self.relu(out+self.short)
+        out = self.Bn3(self.Conv3(out))
+        return self.relu(out+self.shortcut(x))
 
 class Stage2Depthwise(Stage1Macro):
     widths =[96, 192, 384, 768]

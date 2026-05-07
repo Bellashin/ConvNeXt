@@ -1,4 +1,6 @@
+import sys
 import os
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import yaml
 import torch
 import random
@@ -44,13 +46,8 @@ def main():
     idx_to_name = load_class_mapping(class_to_idx, config)
     print(f'{len(idx_to_name)}개 클래스 로드 완료')
 
-    if config.get('use_wandb'):
-        from utils.logger import Logger
-        logger = Logger(config)
-        logger.update_config({
-            'flops_G': flops /1e9,
-            'params_G': params/1e6
-        })
+    config['flop_G'] = flops/1e9
+    config['param_M'] = params/1e6
 
     trainer = Trainer(model, train_loader, val_loader, config)
     trainer.fit()

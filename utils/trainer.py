@@ -31,15 +31,6 @@ class Trainer:
         self.scheduler = self._build_scheduler()
         self.criterion = nn.CrossEntropyLoss(label_smoothing=config.get('label_smoothing', 0.1))
 
-        # EMA
-        self.ema_decay = config.get('ema_decay', 0.9999)
-        self.ema_shadow = {}
-        self.ema_backup = {}
-        self._init_ema()
-
-        self.save_dir = os.path.join(config['save_dir'], f"stage{config['stage']}")
-        os.makedirs(self.save_dir, exist_ok=True)
-
         self.best_acc = 0.0
         self.start_epochs =0
         self.history = {
@@ -48,9 +39,17 @@ class Trainer:
             'val_loss': [],
             'val_acc': [],
         }
+        
+        # EMA
+        if config.get('resume'):
+            self._load_checkpoint(config['resume'])
+        self.ema_decay = config.get('ema_decay', 0.9999)
+        self.ema_shadow = {}
+        self.ema_backup = {}
+        self._init_ema()
 
-        if config.get("resume"):
-            self._load_checkpoint(config["resume"])
+        self.save_dir = os.path.join(config['save_dir'], f"stage{config['stage']}")
+        os.makedirs(self.save_dir, exist_ok=True)
 
         self.logger = Logger(config)
 
@@ -177,6 +176,7 @@ class Trainer:
                 outputs = self.model(images)
                 loss = self.criterion(outputs, labels)
                 loss.backward()
+                torch.nn.utils.clip_grad_norm_(self.model.parameters(), max_norm=1.0)
                 self.optimizer.step()
             
             self._update_ema()

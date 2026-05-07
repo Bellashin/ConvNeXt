@@ -13,7 +13,7 @@ class Logger:
         if self.use_wandb:
             wandb.init(
                 project = 'ConVneXt_study',
-                name = config.get(f"stage{config['stage']}"),
+                name = config.get('wandb_run_name', f"stage{config['stage']}") ,
                 config = config,
             )
 
